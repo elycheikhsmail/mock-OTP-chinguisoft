@@ -1,93 +1,79 @@
-# Chinguisoft SMS OTP API - Landing Page
+# API Chinguisoft SMS OTP - Projet Mock (Simulateur)
 
-Welcome to the **Chinguisoft SMS OTP API** Landing Page project. 
+Bienvenue dans le projet de simulation (Mock) de l'**API SMS OTP de Chinguisoft**.
 
-This project provides a beautiful, responsive, and modern web interface to introduce developers and users to the Chinguisoft SMS OTP API. Built with **Next.js** and designed entirely with **Vanilla CSS** and **CSS Modules**—eschewing utility-based frameworks like Tailwind for maximum flexibility and custom aesthetics.
+Ce projet offre une interface Next.js moderne et complète, combinant à la fois un **backend en mémoire** pour simuler les envois de SMS et un **dashboard interactif** avec un vrai simulateur de téléphone mobile pour la récupération des messages en temps réel. Il a été conçu pour permettre aux développeurs de tester leur intégration sans affecter les vrais crédits API.
 
-## 🚀 Features
+L'intégralité du design est propulsée par **Tailwind CSS**, offrant une esthétique réaliste, riche (glassmorphism) et 100% responsive.
 
-- **Secure • Fast • Multilingual**: Highlighted value propositions for modern applications.
-- **Micro-Animations & Glassmorphism**: Interactive hover states, beautiful glows, and transparent layered elements to create a state-of-the-art visual experience.
-- **Multilingual Support (AR / FR)**: Dedicated localization copy emphasizing support for dynamic Arabic and French SMS messages.
-- **REST API Showcase**: A beautiful mocked macOS terminal snippet displaying how to make requests to the API.
-- **Fully Responsive**: Flawless display across mobile, tablet, and desktop viewports.
-- **Functional Mock API (New!)**: A fully working simulated `/api/sms/validation/` endpoint returning real Chinguisoft HTTP codes.
-- **In-Memory Store (New!)**: SMS generation and state persistence powered by a global in-memory database built directly into the Next.js server.
-- **Virtual Mobile Phone Simulator (New!)**: A stunningly realistic `/phone-notification` page using **Tailwind CSS** that automatically polls the memory store to display received mock SMS messages in real-time, with perfect Arabic (RTL) and French (LTR) support.
+## 🚀 Fonctionnalités Clés
 
-## 🛠️ Tech Stack
+- **API Mock 100% Fonctionnelle** : L'endpoint `POST /api/sms/validation/` reproduit fidèlement les comportements, règles de validation (numéros mauritaniens, langues ar/fr) et codes HTTP (200, 422, etc.) de la véritable API.
+- **Base de Données en Mémoire** : Génération et persistance des SMS en local à l'intérieur du serveur via `globalThis` pour un accès continu pendant le développement.
+- **Dashboard de Test Intégré** : Une page d'accueil (`/`) contenant un formulaire de test simplifiant l'envoi manuel des fausses requêtes.
+- **Terminal JSON "Live"** : Affichage instantané du résultat brut de la requête API.
+- **Simulateur de Téléphone Visuel** : Un écran de smartphone très réaliste interrogeant automatiquement le backend (polling toutes les 3s) pour afficher les textos reçus en temps réel.
+- **Support Bilingue (Arabe / Français)** : Gestion fluide des spécificités d'affichage de texte de gauche à droite (LTR) et de droite à gauche (RTL) dynamiquement.
 
-- **Framework**: Next.js (App Router)
-- **Styling**: Tailwind CSS (for the UI Simulator), Vanilla CSS (`globals.css`), CSS Modules (`page.module.css`)
-- **Typography**: Next/Font (Geist Sans)
+## 🛠️ Stack Technique
 
-## 💻 Getting Started
+- **Framework** : Next.js 15 (App Router)
+- **Langage** : TypeScript
+- **Styling** : Tailwind CSS, CSS Vanilla & CSS Modules
+- **Typographie** : Next/Font (Geist Sans et Geist Mono)
 
-First, make sure you have Node.js installed on your machine. Then follow these steps:
+## 💻 Démarrage Rapide
 
-1. **Install dependencies** (if you haven't already):
+Assurez-vous d'avoir Node.js installé. Ensuite, lancez l'application via les étapes suivantes :
+
+1. **Installer les dépendances** :
    ```bash
    npm install
-   # or
+   # ou
    yarn install
-   # or
+   # ou
    pnpm install
    ```
 
-2. **Run the development server**:
+2. **Démarrer le serveur de développement** :
    ```bash
    npm run dev
-   # or
+   # ou
    yarn dev
-   # or
+   # ou
    pnpm dev
    ```
 
-3. **View the project**:
-   Open [http://localhost:3000](http://localhost:3000) with your browser to see the outcome.
+3. **Accéder à l'application** :
+   Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur. Le formulaire de test et le téléphone virtuel s'afficheront côte à côte.
 
-## 📂 Project Structure
+## 📂 Structure du Projet
 
-- `src/app/page.tsx`: Main React component holding the landing page structure and content.
-- `src/app/page.module.css`: Component-scoped styles applying animations, glassmorphism, gradients, and layouts.
-- `src/app/globals.css`: Global styles resetting default margins, declaring CSS variables, and painting the core app background gradient.
-- `src/app/api/sms/validation/[validationKey]/route.ts`: Highly accurate API mock endpoint with validation rules and error mocking (401, 422, 503, etc).
-- `src/app/api/messages/route.ts`: API endpoint allowing the phone UI to poll the memory store for incoming messages.
-- `src/app/phone-notification/page.tsx`: Visual mobile phone client simulator leveraging Tailwind classes to render interactive SMS interfaces.
-- `src/lib/smsStore.ts`: In-memory datastore holding simulated OTP sms entries.
+- `src/app/page.tsx` : Page principale contenant votre panneau de contrôle des requêtes et composant l'affichage fluide du téléphone.
+- `src/components/PhoneSimulator.tsx` : Le code source du simulateur visuel du téléphone iOS/Android affichant la chronologie des SMS.
+- `src/app/api/sms/validation/[validationKey]/route.ts` : Endpoint principal reproduisant les codes HTTP et les erreurs de Chinguisoft.
+- `src/app/api/messages/route.ts` : Endpoint pour questionner la base de données interne et retourner les SMS au simulateur de mobile.
+- `src/lib/smsStore.ts` : Datastore en mémoire conservant les paramètres et traces de vos instances de test (pour ne pas tout perdre au rechargement du mode dev).
+- `AGENT.md` / `GEMINI.md` : Les templates de prompts structurés permettant aux agents d'IA de régénérer ce projet automatiquement à la volée.
 
-## 📝 API Usage (Example)
+## 📝 Exemple de Requête API
 
-As advertised on the landing page, using the API is as simple as a single POST request:
+Comme pour l'API originale (et via le mock testable en page d'accueil) :
 
 ```http
 POST /api/sms/validation/{validation_key}
 
 Headers:
-Validation-token: your_validation_token
+Validation-token: demo-token
 Content-Type: application/json
 
 {
   "phone": "44800028",
   "lang": "ar",
-  "code": "234323"
+  "code": "234323" // Optionnel
 }
 ```
 
-## 📄 License
+## 📄 Licence
 
-This project is proprietary and built for Chinguisoft SMS Validation.
-
----
-
-## 🤖 AI Agent Generation (AGENT.md)
-
-If you want an AI (like Antigravity, Claude, Grok, ChatGPT) to generate a fully automated, mock backend for this SMS Validation API, check out the `AGENT.md` file! 
-
-`AGENT.md` contains the **perfect, ready-to-use structured prompt** instructing an AI to:
-- Generate an in-memory database to persist OTP states.
-- Recreate the exact backend routes to mirror real HTTP status codes (200, 422, etc.).
-- Build a realistic **virtual mobile phone simulator UI** (`/phone-notification`) to watch incoming SMS in real-time (Ar/Fr support).
-- Set up a testing dashboard using Tailwind CSS. 
-
-*Simply copy the contents of `AGENT.md` and paste it into your favorite coding agent to have the complete simulation up and running in seconds!*
+Ce projet est un projet utilitaire destiné à simuler pour le développement les environnements de Chinguisoft SMS Validation.
